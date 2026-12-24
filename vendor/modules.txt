@@ -1,0 +1,4 @@
+# github.com/Hale-Linux/brand v0.0.0 => ../brand
+## explicit; go 1.27
+github.com/Hale-Linux/brand
+# github.com/Hale-Linux/brand => ../brand
