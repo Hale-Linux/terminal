@@ -175,6 +175,31 @@ func TestPrompt(t *testing.T) {
 	}
 }
 
+// The design of a person can choose another shape of the prompt. Whatever the file holds, there is a prompt.
+func TestShapesOfThePrompt(t *testing.T) {
+	if os.Geteuid() == 0 {
+		t.Skip("for root the prompt says so")
+	}
+	f := start(t)
+	f.write("proje/.git/HEAD", "ref: refs/heads/main\n")
+	broken := "cd proje; set -g __hale_code 2; set -g __hale_time 0; fish_prompt"
+	calm := "set -g __hale_code 0; set -g __hale_time 0; fish_prompt"
+	for _, c := range []struct{ wish, script, want string }{
+		{"hale\n", broken, "~/proje  main  hata 2\n◌ "},
+		{"short\n", broken, "~/proje  main  hata 2  ◌ "},
+		{"short\n", calm, "○ "},
+		{"plain\n", broken, "~/proje  main  hata 2 $ "},
+		{"plain\n", calm, "~ $ "},
+		{"", calm, "○ "},
+		{"-h; rm -rf ~\n", calm, "○ "},
+	} {
+		f.write(".local/state/hale/look/prompt", c.wish)
+		if got := f.run("", "set -g __hale_tr;"+c.script); got != c.want {
+			t.Errorf("%q, %s: %q, want %q", c.wish, c.script, got, c.want)
+		}
+	}
+}
+
 func TestTitle(t *testing.T) {
 	f := start(t)
 	f.write("Belgeler/x", "")

@@ -30,10 +30,12 @@ type Palette struct {
 // Both returns night and day. The files are called as the program that switches them expects.
 func Both() []Palette {
 	m := brand.Load().Moods
-	return []Palette{make16("gece", "Hale Gece", m.Night, m.Night.Base, true), make16("gunduz", "Hale Gündüz", m.Day, m.Day.Sheet, false)}
+	return []Palette{Make("gece", "Hale Gece", m.Night, m.Night.Base, true), Make("gunduz", "Hale Gündüz", m.Day, m.Day.Sheet, false)}
 }
 
-func make16(file, title string, m brand.Mood, paper brand.Color, night bool) Palette {
+// Make derives a palette from any colours, so that the design of a person can have one as well. Everything
+// that is written stays readable on the paper.
+func Make(file, title string, m brand.Mood, paper brand.Color, night bool) Palette {
 	ink := func(c brand.Color) brand.Color { return readable(c, paper, m.Text, Text) }
 	p := Palette{File: file, Title: title, Paper: paper, Ink: m.Text, Cursor: ink(m.AccentText), Quiet: ink(m.Text3),
 		accent: ink(m.AccentText), soft: m.Text2}

@@ -13,6 +13,7 @@ Categories=System;TerminalEmulator;
 StartupNotify=true
 StartupWMClass=Alacritty
 Actions=New;
+X-KDE-Shortcuts=Meta+Return
 
 [Desktop Action New]
 Name=New window

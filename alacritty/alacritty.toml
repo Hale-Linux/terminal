@@ -4,58 +4,8 @@
 #     general.import = ["/etc/alacritty/alacritty.toml"]
 
 [general]
-# The second file names the palette of the day or of the night. It changes with the desktop, and
-# open windows follow at once. Without it the first one stays.
-import = ["/usr/share/hale/alacritty/gece.toml", "~/.local/state/hale/alacritty.toml"]
+# How the window looks, the palette of the night, and last what belongs to the person: the palette of the
+# day or of the night and the terminal of their design. That file changes with the desktop, and open windows
+# follow at once. A later file wins over an earlier one, and what stands in here would win over all of them.
+import = ["/usr/share/hale/alacritty/hale.toml", "/usr/share/hale/alacritty/gece.toml", "~/.local/state/hale/alacritty.toml"]
 live_config_reload = true
-
-[window]
-dimensions = { columns = 100, lines = 24 }
-padding = { x = 14, y = 10 }
-# Programs may name the window. fish keeps it short: the folder, or the program that runs.
-title = "Terminal"
-dynamic_title = true
-
-[font]
-normal = { family = "JetBrains Mono", style = "Regular" }
-bold = { family = "JetBrains Mono", style = "Bold" }
-italic = { family = "JetBrains Mono", style = "Italic" }
-bold_italic = { family = "JetBrains Mono", style = "Bold Italic" }
-size = 10.5
-offset = { x = 0, y = 3 }
-
-[cursor]
-style = { shape = "Beam", blinking = "Off" }
-vi_mode_style = "Block"
-thickness = 0.2
-unfocused_hollow = true
-
-[scrolling]
-history = 10000
-
-[selection]
-# What is selected is copied, and the right button pastes it: enough for people who only use the mouse.
-save_to_clipboard = true
-
-[bell]
-duration = 0
-
-[mouse]
-hide_when_typing = true
-bindings = [
-    { mouse = "Right", action = "Paste" },
-]
-
-[keyboard]
-# Ctrl+C stops a program, as everywhere in a terminal, so copying is Ctrl+Shift+C and pasting
-# Ctrl+Shift+V. Both are built in, like Ctrl+Shift+F for searching. These are added:
-bindings = [
-    { key = "Insert", mods = "Control", action = "Copy" },
-    { key = "Insert", mods = "Shift", action = "Paste" },
-    { key = "N", mods = "Control|Shift", action = "CreateNewWindow" },
-    { key = "T", mods = "Control|Shift", action = "CreateNewWindow" },
-    { key = "F11", action = "ToggleFullscreen" },
-    { key = "Plus", mods = "Control", action = "IncreaseFontSize" },
-    { key = "Minus", mods = "Control", action = "DecreaseFontSize" },
-    { key = "Key0", mods = "Control", action = "ResetFontSize" },
-]

@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Hale-Linux/terminal/internal/palette"
+	"github.com/Hale-Linux/terminal/palette"
 )
 
 func read(t *testing.T, name string) string {
@@ -77,8 +77,15 @@ func TestDesktopFiles(t *testing.T) {
 // The settings, the palettes and the program that switches them have to agree about the names.
 func TestNamesOfThePalettes(t *testing.T) {
 	settings, make := read(t, "../alacritty/alacritty.toml"), read(t, "../Makefile")
-	if !strings.Contains(settings, `import = ["/usr/share/hale/alacritty/gece.toml", "~/.local/state/hale/alacritty.toml"]`) {
-		t.Error("the settings do not import the night palette and the file of hale-mood")
+	if !strings.Contains(settings, `import = ["/usr/share/hale/alacritty/hale.toml", "/usr/share/hale/alacritty/gece.toml", "~/.local/state/hale/alacritty.toml"]`) {
+		t.Error("the settings do not import the window, the night palette and the file of hale-mood")
+	}
+	// Whatever stands in the importing file wins over what it imports, also over the design of a person.
+	if regexp.MustCompile(`(?m)^\[(window|font|cursor|colors)`).MatchString(settings) {
+		t.Error("the settings hold more than imports: no design could change it")
+	}
+	if !strings.Contains(make, "alacritty/hale.toml") {
+		t.Error("the look of the window is not installed")
 	}
 	for _, p := range palette.Both() {
 		if !strings.Contains(make, "build/alacritty/"+p.File+".toml") {

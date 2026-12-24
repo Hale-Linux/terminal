@@ -91,7 +91,7 @@ func TestFile(t *testing.T) {
 
 // The tokens inside vendor/ are a copy. Next to the brand repository it can be compared.
 func TestTokensAreUpToDate(t *testing.T) {
-	now, err := os.ReadFile("../../../brand/tokens.json")
+	now, err := os.ReadFile("../../brand/tokens.json")
 	if err != nil {
 		t.Skip("the brand repository is not here")
 	}

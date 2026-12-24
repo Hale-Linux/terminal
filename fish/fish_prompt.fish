@@ -43,6 +43,21 @@ function fish_prompt --description 'Where you are and what has happened, and bel
         set -q result[3]; and set -a above $quiet$result[3]
     end
 
-    set -q above[1]; and string join '  ' -- $above
-    echo -ns $ring $plain ' '
+    # The design of a person can ask for another shape, see hale-design. It says the same things.
+    set -l shape hale
+    set -l wish ~/.local/state/hale/look/prompt
+    test -r $wish; and read shape <$wish
+    switch "$shape"
+        case short # everything in one line, the ring last
+            set -q above[1]; and echo -ns (string join '  ' -- $above) '  '
+            echo -ns $ring $plain ' '
+        case plain # as a shell looks elsewhere: the folder and a sign, no rings
+            set -q folder[2]; or set -p above $strong'~'
+            set -l sign '$'
+            test "$EUID" = 0; and set sign '#'
+            echo -ns (string join '  ' -- $above) $plain " $sign "
+        case '*'
+            set -q above[1]; and string join '  ' -- $above
+            echo -ns $ring $plain ' '
+    end
 end

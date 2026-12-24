@@ -12,13 +12,13 @@ build:
 	build/hale-terminal build build
 
 check:
-	@test -z "$$(gofmt -l cmd internal tests)" || { gofmt -l cmd internal tests; echo "run gofmt"; exit 1; }
+	@test -z "$$(gofmt -l cmd internal palette tests)" || { gofmt -l cmd internal palette tests; echo "run gofmt"; exit 1; }
 	$(GO) vet ./...
 	$(GO) test ./...
 
 install:
 	install -D -m 644 -t $(etc)/alacritty alacritty/alacritty.toml
-	install -D -m 644 -t $(usr)/share/hale/alacritty build/alacritty/gece.toml build/alacritty/gunduz.toml
+	install -D -m 644 -t $(usr)/share/hale/alacritty build/alacritty/gece.toml build/alacritty/gunduz.toml alacritty/hale.toml
 	install -D -m 644 -t $(usr)/share/fish/vendor_conf.d build/fish/hale.fish
 	install -D -m 644 -t $(usr)/share/fish/vendor_functions.d fish/*.fish
 	install -d -m 750 $(etc)/sudoers.d

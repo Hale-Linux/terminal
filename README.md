@@ -9,8 +9,8 @@ a calm window that speaks their language.
 
 | here              | installed as                                   | what it is                                   |
 |-------------------|------------------------------------------------|----------------------------------------------|
-| `alacritty/`      | `/etc/alacritty/alacritty.toml`                | window, font, keys, mouse                    |
-| `internal/palette`| `/usr/share/hale/alacritty/{gece,gunduz}.toml` | sixteen colours for night and day            |
+| `alacritty/`      | `/etc/alacritty/alacritty.toml`, `/usr/share/hale/alacritty/hale.toml` | what is read in which order; window, font, keys, mouse |
+| `palette/`        | `/usr/share/hale/alacritty/{gece,gunduz}.toml` | sixteen colours for night and day            |
 | `internal/shell`  | `/usr/share/fish/vendor_conf.d/hale.fish`      | colours of the shell, language, sudo         |
 | `fish/`           | `/usr/share/fish/vendor_functions.d/`          | prompt, window title, "command not found"    |
 | `sudo/`           | `/etc/sudoers.d/50-hale`, `/etc/profile.d/`    | how sudo asks                                |
@@ -26,10 +26,12 @@ brand, the other hues are derived from them, and a test holds every colour that 
 contrast of 4.5. fish uses the sixteen colours by name only. So one change of the palette turns the
 whole window, with everything that is already written in it.
 
-`alacritty.toml` imports the night palette and after it `~/.local/state/hale/alacritty.toml`. That file
-belongs to `hale-mood` (repository theme) and has one line, the palette of the mood:
+`alacritty.toml` holds nothing but imports, because what stands in it would win over all of them: first
+`hale.toml` (window, font, keys), then the night palette, last `~/.local/state/hale/alacritty.toml`. That
+file belongs to `hale-mood` (repository theme) and names the palette of the mood and, when the person has a
+design of their own, the file that `hale-design` made for this mood:
 
-    general.import = ["/usr/share/hale/alacritty/gunduz.toml"]
+    general.import = ["/usr/share/hale/alacritty/gunduz.toml", "/home/…/.local/state/hale/look/gunduz.toml"]
 
 Open windows follow within a moment when it is replaced. It has to exist before a window opens,
 because Alacritty watches only files it has found.
@@ -46,6 +48,12 @@ is started for the prompt.
 
 The first prompt is there after 36 to 39 ms (median, Fedora 45, `go run ./tests/startup ROOT`), most of
 them fish itself.
+
+A design can ask for another shape: `~/.local/state/hale/look/prompt` holds the word `hale`, `short` (all of
+it in one line) or `plain` (`~/Belgeler/hale $`). Without the file, or with any other word, it is `hale`.
+Open windows follow at the next prompt.
+
+`palette.Make` is public: `hale-design` makes the sixteen colours of a design with it.
 
 ## sudo
 
