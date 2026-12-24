@@ -48,6 +48,7 @@ bindings = [
     { key = "T", mods = "Control|Shift", action = "CreateNewWindow" },
     { key = "F11", action = "ToggleFullscreen" },
     { key = "Plus", mods = "Control", action = "IncreaseFontSize" },
+    { key = "Plus", mods = "Control|Shift", action = "IncreaseFontSize" }, # + is Shift and 4 on a Turkish Q keyboard
     { key = "Minus", mods = "Control", action = "DecreaseFontSize" },
     { key = "Key0", mods = "Control", action = "ResetFontSize" },
 ]

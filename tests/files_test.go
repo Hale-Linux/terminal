@@ -93,3 +93,14 @@ func TestNamesOfThePalettes(t *testing.T) {
 		}
 	}
 }
+
+// Alacritty compares the sign and exactly the keys that are held. On a Turkish Q keyboard + is Shift and 4: there
+// the text could be made smaller, but not larger again.
+func TestTextCanBeEnlargedOnEveryKeyboard(t *testing.T) {
+	keys := read(t, "../alacritty/hale.toml")
+	for _, held := range []string{"Control", "Control|Shift"} {
+		if !strings.Contains(keys, `{ key = "Plus", mods = "`+held+`", action = "IncreaseFontSize" }`) {
+			t.Errorf("%s and + do nothing", held)
+		}
+	}
+}
