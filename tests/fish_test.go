@@ -161,6 +161,7 @@ func TestPrompt(t *testing.T) {
 		{"set -g __hale_code 2; set -g __hale_time 0; fish_prompt --final-rendering", "hata 2\n○ "},
 		{"cd proje; set -g __hale_code 0; set -g __hale_time 61000; fish_prompt", "~/proje  main  1 dk 1 sn\n○ "},
 		{"cd /usr/share; set -g __hale_code 130; set -g __hale_time 0; fish_prompt", "/usr/share  durduruldu\n○ "},
+		{"set TERM linux; set -g __hale_code 2; set -g __hale_time 0; fish_prompt", "hata 2\no "},
 	} {
 		if os.Geteuid() == 0 { // for root the prompt says so
 			c.want = "yönetici  " + c.want
@@ -241,6 +242,7 @@ func TestSettings(t *testing.T) {
 		{"", "set -g fish_greeting hi", "echo $fish_greeting", "hi\n"},
 		{"", "", "echo $SUDO_PROMPT'|'", "\x1b[33m◔\x1b[m This needs administrator rights. Your password: |\n"},
 		{"LANGUAGE=tr:en_US", "", "echo $SUDO_PROMPT'|'", "\x1b[33m◔\x1b[m Bu iş yönetici izni istiyor. Parolan: |\n"},
+		{"TERM=linux", "", "echo $SUDO_PROMPT'|'", "This needs administrator rights. Your password: |\n"},
 		{"SUDO_PROMPT=x", "", "echo $SUDO_PROMPT", "x\n"},
 		{"LC_ALL=tr_TR.UTF-8", "", "set -q __hale_tr; echo $status", "0\n"},
 		{"", "", "emit fish_prompt; echo $__hale_code", "0\n"},

@@ -27,6 +27,7 @@ func TestPromptOfSudoInOtherShells(t *testing.T) {
 		"LANG=en_US.UTF-8":                    "◔ This needs administrator rights. Your password: ",
 		"LANG=tr_TR.UTF-8 LC_ALL=en_US.UTF-8": "◔ This needs administrator rights. Your password: ",
 		"LANG=en_US.UTF-8 LANGUAGE=tr:en":     "◔ Bu iş yönetici izni istiyor. Parolan: ",
+		"LANG=tr_TR.UTF-8 TERM=linux":         "Bu iş yönetici izni istiyor. Parolan: ",
 		"SUDO_PROMPT= LANG=tr_TR.UTF-8":       "",
 	} {
 		c := exec.Command("/bin/sh", "-euc", `. ../sudo/sudo-hale.sh; printf %s "$SUDO_PROMPT"`)
@@ -36,7 +37,11 @@ func TestPromptOfSudoInOtherShells(t *testing.T) {
 		}
 	}
 	config := read(t, "../internal/shell/hale.fish")
-	for _, words := range regexp.MustCompile(`'◔ (.*) '`).FindAllStringSubmatch(read(t, "../sudo/sudo-hale.sh"), -1) {
+	asked := regexp.MustCompile(`SUDO_PROMPT='(.*) '`).FindAllStringSubmatch(read(t, "../sudo/sudo-hale.sh"), -1)
+	if len(asked) != 2 {
+		t.Errorf("found %q", asked)
+	}
+	for _, words := range asked {
 		if !strings.Contains(config, "'"+words[1]+"'") {
 			t.Errorf("fish does not ask: %s", words[1])
 		}

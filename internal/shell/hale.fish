@@ -63,9 +63,13 @@ set -q LS_COLORS
 or set -gx LS_COLORS 'rs=0:di=33:ln=36:mh=0:pi=35:so=35:do=35:bd=35:cd=35:or=31:mi=31:su=32:sg=32:tw=33:ow=33:st=33:ex=32'
 set -q GREP_COLORS; or set -gx GREP_COLORS 'mt=1;33:fn=36:ln=90:se=90'
 
-# sudo asks in the person's language, with the ring that waits.
+# sudo asks in the person's language, with the ring that waits (the text console has no such letter).
 if not set -q SUDO_PROMPT
     set -l words 'This needs administrator rights. Your password:'
     set -q __hale_tr; and set words 'Bu iş yönetici izni istiyor. Parolan:'
-    set -gx SUDO_PROMPT (set_color yellow)'◔'(set_color --reset)" $words "
+    set -l ring (set_color yellow)'◔'(set_color --reset)' '
+    if test "$TERM" = linux
+        set ring ''
+    end
+    set -gx SUDO_PROMPT "$ring$words "
 end

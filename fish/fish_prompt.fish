@@ -29,11 +29,13 @@ function fish_prompt --description 'Where you are and what has happened, and bel
     set -q folder[2]; and set -a above $quiet$folder[1]$strong$folder[2]
     set -q branch[1]; and set -a above $quiet$branch
 
-    set -l ring $plain'○'
+    set -l rings ○ ◌
+    test "$TERM" = linux; and set rings o o # the letters of the text console have no rings
+    set -l ring $plain$rings[1]
     if set -q result[1]
         switch $result[1]
             case broken
-                test $now = 1; and set ring $bad'◌' # a line that was sent has a command of its own
+                test $now = 1; and set ring $bad$rings[2] # a line that was sent has a command of its own
                 set -a above $bad$result[2]
             case stopped
                 set -a above $quiet$result[2]
