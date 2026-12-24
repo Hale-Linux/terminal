@@ -61,3 +61,7 @@ Open windows follow at the next prompt.
 
 The shell sets the words (`SUDO_PROMPT`), because only it knows the language; `sudo/` lets sudo show
 something for every letter and leaves out the lesson before the first time.
+
+## Licence
+
+GPL-3.0-or-later, see `LICENSE`.
