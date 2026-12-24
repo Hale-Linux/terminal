@@ -1,0 +1,46 @@
+function fish_prompt --description 'Where you are and what has happened, and below it the ring'
+    set -l quiet (set_color --reset; set_color brblack)
+    set -l plain (set_color --reset)
+    set -l strong (set_color --reset; set_color --bold)
+    set -l warn (set_color --reset; set_color yellow)
+    set -l bad (set_color --reset; set_color red)
+    set -l now 1
+    if contains -- --final-rendering $argv # this line was sent and belongs to the past
+        set now 0
+        set plain $quiet
+        set strong $quiet
+        set warn $quiet
+        set bad $quiet
+    end
+
+    set -l above
+    if test "$EUID" = 0
+        set -l word administrator
+        set -q __hale_tr; and set word yönetici
+        set -a above $warn$word
+    end
+    set -q SSH_TTY; and set -a above $plain(prompt_hostname)
+
+    # The folder; at home there is nothing to say.
+    set -l folder (__hale_folder)
+    set -l branch (__hale_branch)
+    test "$folder[2]" = '~'; and not set -q branch[1]; and set folder
+    set -l result (__hale_result $__hale_code $__hale_time)
+    set -q folder[2]; and set -a above $quiet$folder[1]$strong$folder[2]
+    set -q branch[1]; and set -a above $quiet$branch
+
+    set -l ring $plain'○'
+    if set -q result[1]
+        switch $result[1]
+            case broken
+                test $now = 1; and set ring $bad'◌' # a line that was sent has a command of its own
+                set -a above $bad$result[2]
+            case stopped
+                set -a above $quiet$result[2]
+        end
+        set -q result[3]; and set -a above $quiet$result[3]
+    end
+
+    set -q above[1]; and string join '  ' -- $above
+    echo -ns $ring $plain ' '
+end
