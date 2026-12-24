@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Discover
+Name[tr]=Keşfet
+Comment=Looks for an app by its name
+Comment[tr]=Adı verilen uygulamayı arar
+Icon=plasmadiscover
+Exec=plasma-discover %u
+NoDisplay=true
+MimeType=x-scheme-handler/apt;
