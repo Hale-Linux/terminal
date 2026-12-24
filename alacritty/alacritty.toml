@@ -10,7 +10,7 @@ import = ["/usr/share/hale/alacritty/gece.toml", "~/.local/state/hale/alacritty.
 live_config_reload = true
 
 [window]
-dimensions = { columns = 100, lines = 28 }
+dimensions = { columns = 100, lines = 24 }
 padding = { x = 14, y = 10 }
 # Programs may name the window. fish keeps it short: the folder, or the program that runs.
 title = "Terminal"
@@ -27,7 +27,7 @@ offset = { x = 0, y = 3 }
 [cursor]
 style = { shape = "Beam", blinking = "Off" }
 vi_mode_style = "Block"
-thickness = 0.12
+thickness = 0.2
 unfocused_hollow = true
 
 [scrolling]
