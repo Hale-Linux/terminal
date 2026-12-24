@@ -3,6 +3,7 @@ package tests
 import (
 	"os"
 	"os/exec"
+	"path/filepath"
 	"regexp"
 	"strings"
 	"testing"
@@ -54,12 +55,16 @@ func TestSudoers(t *testing.T) {
 	}
 }
 
-func TestDesktopFile(t *testing.T) {
+func TestDesktopFiles(t *testing.T) {
 	validate, err := exec.LookPath("desktop-file-validate")
 	if err != nil {
 		t.Skip("desktop-file-validate is not installed")
 	}
-	if out, err := exec.Command(validate, "../applications/org.halelinux.find-app.desktop").CombinedOutput(); err != nil {
+	files, _ := filepath.Glob("../applications/*.desktop")
+	if len(files) < 2 {
+		t.Fatalf("only %v", files)
+	}
+	if out, err := exec.Command(validate, files...).CombinedOutput(); err != nil || len(out) > 0 {
 		t.Errorf("%s", out)
 	}
 }

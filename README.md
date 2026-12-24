@@ -14,7 +14,7 @@ a calm window that speaks their language.
 | `internal/shell`  | `/usr/share/fish/vendor_conf.d/hale.fish`      | colours of the shell, language, sudo         |
 | `fish/`           | `/usr/share/fish/vendor_functions.d/`          | prompt, window title, "command not found"    |
 | `sudo/`           | `/etc/sudoers.d/50-hale`, `/etc/profile.d/`    | how sudo asks                                |
-| `applications/`   | `/usr/share/applications/`                     | opens Discover from `apt://NAME`             |
+| `applications/`   | `/usr/share/applications/`                     | the name “Terminal”; `apt://NAME` opens Discover |
 
 Everything can be changed in the home folder: `~/.config/alacritty/alacritty.toml` replaces the file in
 `/etc`, and whatever `~/.config/fish` sets stays as it is.

@@ -24,4 +24,4 @@ install:
 	install -d -m 750 $(etc)/sudoers.d
 	install -m 440 sudo/50-hale $(etc)/sudoers.d/50-hale
 	install -D -m 644 -t $(etc)/profile.d sudo/sudo-hale.sh
-	install -D -m 644 -t $(usr)/share/applications applications/org.halelinux.find-app.desktop
+	install -D -m 644 -t $(usr)/share/applications applications/*.desktop

@@ -1,0 +1,20 @@
+# Takes the place of the file of the package: people look for a terminal, not for its maker's name.
+[Desktop Entry]
+Type=Application
+Name=Terminal
+Comment=Type commands for the computer
+Comment[tr]=Bilgisayara komut yaz
+Keywords=alacritty;command line;console;shell;prompt;
+Keywords[tr]=alacritty;komut satırı;konsol;kabuk;uçbirim;
+Exec=alacritty
+TryExec=alacritty
+Icon=Alacritty
+Categories=System;TerminalEmulator;
+StartupNotify=true
+StartupWMClass=Alacritty
+Actions=New;
+
+[Desktop Action New]
+Name=New window
+Name[tr]=Yeni pencere
+Exec=alacritty
