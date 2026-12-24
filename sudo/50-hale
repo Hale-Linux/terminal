@@ -1,0 +1,10 @@
+# How sudo asks. The words come from the shell, which knows the language of the person (SUDO_PROMPT).
+
+# A sign of life for every letter: a field that shows nothing looks broken.
+Defaults pwfeedback
+
+# No lesson before the first time.
+Defaults lecture = never
+
+# PAM would ask with its own words when it does not know those of the shell.
+Defaults passprompt_override
